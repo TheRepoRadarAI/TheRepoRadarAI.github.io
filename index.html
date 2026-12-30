@@ -35,6 +35,7 @@ h2{font-size:17px;word-break:break-word;line-height:1.25}small{color:#7d8da6}
 .guide pre{background:#070d18;border:1px solid #223047;border-radius:10px;padding:10px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;color:#a5f3fc}
 .guide p{font-size:13px;margin:4px 0}.guide .src{color:#61718a;margin-top:10px}.guide a{color:#38bdf8}
 #all{display:block;margin:0 auto 12px;color:#38bdf8}
+.guides{margin:8px 0 20px;display:grid;gap:14px}.guides ol{padding-left:20px}.guides li{margin-bottom:8px}
 .meta{display:flex;gap:6px;flex-wrap:wrap}.meta i{font-style:normal;font-size:12px;color:#9fb0c7;background:#17223a;padding:3px 9px;border-radius:99px}
 .cp{display:flex;gap:8px;align-items:center;width:100%;padding:9px 11px;border-radius:11px;border:1px dashed #2b3b58;background:#070d18;color:#a5f3fc;cursor:pointer;text-align:left;font:inherit}
 .cp code{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.cp em{font-style:normal;font-size:12px;color:#38bdf8;font-weight:700}
@@ -46,6 +47,7 @@ footer{text-align:center;color:#61718a;font-size:13px;margin-top:34px}
 <p>79 open-source repos from the videos. Newest first.</p>
 <div class="follow"><a class="ig" href="https://www.instagram.com/thereporadarai/" target="_blank" rel="noopener">Instagram</a><a class="yt" href="https://www.youtube.com/@TheRepoRadarAI" target="_blank" rel="noopener">YouTube</a></div></section>
 <div class="tools"><input id="q" type="search" placeholder="Search a repo or a topic…" aria-label="Search"><div class="chips"><button class="on" data-cat="">All</button><button data-cat="Security">Security</button><button data-cat="Video &amp; Design">Video &amp; Design</button><button data-cat="Skills &amp; Plugins">Skills &amp; Plugins</button><button data-cat="AI Agents">AI Agents</button></div></div>
+<section class="guides" hidden></section>
 <a id="all" href="./" hidden>← Show all repos</a>
 <div class="grid"><article class="card" data-cat="Video &amp; Design" data-q="kubai087/kubai-icons an agent skill that draws animated icons in one consistent style, for claude code, codex and other coding agents. comes with 5,300+ open-source icons for react, vue, svelte, solid, swiftui and svg, and a website to browse them." data-repo="kubai087/kubai-icons"><header><img src="https://github.com/kubai087.png?size=88" alt="" loading="lazy" width="44" height="44"><div><h2>kubai-icons</h2><small>kubai087</small></div><b class="new">NEW</b></header><p class="d">An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue,…</p><div class="meta"><i>★ 2.5k</i><i>JavaScript</i><i>Video &amp; Design</i></div><button class="cp" data-cmd="git clone https://github.com/kubai087/kubai-icons.git"><code>git clone https://github.com/kubai087/kubai-icons.git</code><em>Copy</em></button><details class="guide"><summary>📖 Setup &amp; usage</summary><h3>Install</h3><p>Send the following prompt to your agent:</p><pre>Install the Kubai Icons skill for me:
 clone https://github.com/kubai087/kubai-icons into your skills folder as kubai-icons
@@ -516,7 +518,7 @@ q.addEventListener('input',filter);
 const want=(new URLSearchParams(location.search).get('r')||'').toLowerCase().split(',').filter(Boolean);
 const picked=want.map(n=>cards.find(c=>c.dataset.repo===n)).filter(Boolean);
 if(picked.length){for(const c of cards)c.style.display=picked.includes(c)?'':'none';for(const c of picked){c.parentNode.appendChild(c);c.querySelector('details').open=true}
-for(const s of ['.tools','.hero p'])document.querySelector(s).style.display='none';document.getElementById('all').hidden=false}
+for(const s of ['.tools','.hero p','.guides'])document.querySelector(s).style.display='none';document.getElementById('all').hidden=false}
 for(const b of chips)b.onclick=()=>{cat=b.dataset.cat;chips.forEach(x=>x.classList.toggle('on',x===b));filter()};
 for(const b of document.querySelectorAll('.cp'))b.onclick=async()=>{const t=b.querySelector('em');try{await navigator.clipboard.writeText(b.dataset.cmd);t.textContent='Copied ✓'}catch(e){t.textContent='Select & copy';b.querySelector('code').style.whiteSpace='normal'}setTimeout(()=>t.textContent='Copy',1800)};
 </script></body></html>
