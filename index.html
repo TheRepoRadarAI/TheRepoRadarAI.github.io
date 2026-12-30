@@ -5,46 +5,60 @@
 <meta property="og:title" content="TheRepoRadarAI · all links"><meta property="og:description" content="Every repo from the videos.">
 <meta name="theme-color" content="#070b14">
 <style>
+:root{--bg:#05070d;--panel:#0d1220;--line:#ffffff14;--ink:#eef2f8;--mute:#93a1b8;--a:#5eead4;--b:#60a5fa}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-body{background:radial-gradient(900px 500px at 50% -120px,#143a5c 0,transparent 70%),#070b14;color:#e8eef7;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh}
-main{max-width:1040px;margin:0 auto;padding:36px 16px 60px}
-.hero{text-align:center}
-.radar{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;position:relative;border:1px solid #2dd4bf66;background:repeating-radial-gradient(circle,transparent 0 13px,#2dd4bf33 14px 15px)}
-.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2dd4bfcc,transparent 90deg);animation:sweep 3.2s linear infinite}
-@keyframes sweep{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.radar:before{animation:none}}
-h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#9fb0c7;margin:6px 0 16px}
-.follow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.follow a{padding:10px 18px;border-radius:99px;color:#fff;text-decoration:none;font-weight:600}
-.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.yt{background:#e62117}
-.tools{position:sticky;top:0;z-index:2;padding:14px 0 10px;margin-top:22px;background:#070b14ee;backdrop-filter:blur(8px)}
-input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #223047;background:#0f1726;color:inherit;font:inherit;font-size:16px}
-input:focus{outline:2px solid #38bdf8;border-color:transparent}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
-.chips button{flex:none;padding:7px 14px;border-radius:99px;border:1px solid #223047;background:#0f1726;color:#b7c5da;font:inherit;font-size:13px;cursor:pointer}
-.chips button.on{background:#38bdf8;border-color:#38bdf8;color:#04111d;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin-top:8px}
-.card{display:flex;flex-direction:column;gap:11px;padding:18px;border-radius:18px;border:1px solid #1d2a40;background:linear-gradient(180deg,#111b2e,#0c1322);transition:transform .15s,border-color .15s;min-width:0}
-.card:hover{transform:translateY(-3px);border-color:#38bdf8}
-.card header{display:flex;gap:11px;align-items:center}.card header div{min-width:0;flex:1}
-img{border-radius:12px;background:#1b2740}
-h2{font-size:17px;word-break:break-word;line-height:1.25}small{color:#7d8da6}
-.new{font-size:10px;letter-spacing:.08em;background:#2dd4bf;color:#04201c;padding:3px 7px;border-radius:6px;align-self:flex-start}
-.card p{color:#b7c5da;overflow-wrap:anywhere}.card p.d{flex:1}
-.guide summary{cursor:pointer;color:#38bdf8;font-weight:700}.guide h3{font-size:13px;margin:12px 0 4px;color:#2dd4bf}
-.guide pre{background:#070d18;border:1px solid #223047;border-radius:10px;padding:10px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;color:#a5f3fc}
-.guide p{font-size:13px;margin:4px 0}.guide .src{color:#61718a;margin-top:10px}.guide a{color:#38bdf8}
-#all{display:block;margin:0 auto 12px;color:#38bdf8}
-.guides{margin:8px 0 20px;display:grid;gap:14px}.guides ol{padding-left:20px}.guides li{margin-bottom:8px}
-.meta{display:flex;gap:6px;flex-wrap:wrap}.meta i{font-style:normal;font-size:12px;color:#9fb0c7;background:#17223a;padding:3px 9px;border-radius:99px}
-.cp{display:flex;gap:8px;align-items:center;width:100%;padding:9px 11px;border-radius:11px;border:1px dashed #2b3b58;background:#070d18;color:#a5f3fc;cursor:pointer;text-align:left;font:inherit}
-.cp code{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.cp em{font-style:normal;font-size:12px;color:#38bdf8;font-weight:700}
-.go{display:block;text-align:center;padding:11px;border-radius:11px;background:#e8eef7;color:#0b1220;text-decoration:none;font-weight:700}
-#none{text-align:center;color:#7d8da6;padding:40px}
-footer{text-align:center;color:#61718a;font-size:13px;margin-top:34px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vh at 12% -8%,#0f766e55,transparent 70%),radial-gradient(55vw 45vh at 92% 4%,#1d4ed855,transparent 70%),radial-gradient(40vw 40vh at 50% 110%,#7c3aed33,transparent 70%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(90vw 70vh at 50% 0,#000,transparent)}
+a{color:inherit}:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:8px}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 72px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 0 8px}
+.radar{width:76px;height:76px;border-radius:50%;position:relative;border:1px solid #5eead455;background:repeating-radial-gradient(circle,transparent 0 11px,#5eead42e 12px 13px);box-shadow:0 0 60px #2dd4bf40}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#5eead4cc,transparent 95deg);animation:sweep 3.4s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+h1{font-size:clamp(34px,8vw,68px);line-height:1.04;letter-spacing:-.045em;font-weight:800;margin:20px 0 14px;background:linear-gradient(100deg,#fff 30%,var(--a) 60%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:clamp(15px,2.4vw,18px);margin:0 0 22px;max-width:520px}.hero p b{color:var(--ink)}
+.follow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.follow a{padding:11px 22px;border-radius:99px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:#ffffff0d;backdrop-filter:blur(10px);transition:transform .18s,background .18s}
+.follow a:hover{transform:translateY(-2px);background:#ffffff1a}
+.follow .ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);border:0}.follow .yt{background:#dc2626;border:0}
+.tools{position:sticky;top:0;z-index:5;margin:26px -18px 6px;padding:12px 18px;background:#05070dcc;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+input{width:100%;padding:15px 20px;border-radius:16px;border:1px solid var(--line);background:#ffffff0d;color:inherit;font:inherit;font-size:16px}
+input:focus{outline:2px solid var(--a);border-color:transparent;background:#ffffff14}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:11px;scrollbar-width:none}
+.chips button{flex:none;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.16s}
+.chips button:hover{color:var(--ink);border-color:#ffffff33}.chips button.on{background:var(--ink);border-color:var(--ink);color:#05070d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;margin-top:16px;align-items:start}
+.card{--c:var(--a);position:relative;display:flex;flex-direction:column;gap:13px;padding:20px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(170deg,#ffffff0f,#ffffff05);min-width:0;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--x,50%) var(--y,-40%),color-mix(in srgb,var(--c) 18%,transparent),transparent 65%);opacity:.7}
+.card>*{position:relative}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 18px 40px -22px var(--c)}
+.card[data-cat="Security"]{--c:#fb7185}.card[data-cat="Video & Design"]{--c:#c084fc}.card[data-cat="Skills & Plugins"]{--c:#fbbf24}.card[data-cat="AI Agents"]{--c:#60a5fa}.card[data-cat="Dev Tools"]{--c:#5eead4}
+.card header{display:flex;gap:12px;align-items:center}.card header div{min-width:0;flex:1}
+img{border-radius:13px;background:#1b2740}
+h2{font-size:18px;letter-spacing:-.015em;line-height:1.25;word-break:break-word}small{color:var(--mute)}
+.new{font-size:10px;letter-spacing:.1em;background:var(--c);color:#05070d;padding:3px 8px;border-radius:99px;align-self:flex-start}
+.card p{color:#c3cde0;overflow-wrap:anywhere}
+.meta{display:flex;gap:6px;flex-wrap:wrap}.meta i{font-style:normal;font-size:12px;color:var(--mute);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.cp{display:flex;gap:8px;align-items:center;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#02040a;color:#a5f3fc;cursor:pointer;text-align:left;font:inherit}
+.cp code{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.cp em{font-style:normal;font-size:12px;color:var(--c);font-weight:800}
+.go{display:block;text-align:center;padding:12px;border-radius:13px;background:var(--ink);color:#05070d;text-decoration:none;font-weight:800;transition:background .16s}.go:hover{background:var(--c)}
+details.guide summary{cursor:pointer;color:var(--ink);font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+details.guide summary::-webkit-details-marker{display:none}details.guide summary:after{content:"+";color:var(--c);font-size:20px;line-height:1}details.guide[open] summary:after{content:"–"}
+.guide h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 6px;color:var(--c)}
+.pre{position:relative}.pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:11px;font-weight:700;color:var(--ink);background:#ffffff1a;border:0;border-radius:7px;padding:3px 9px;cursor:pointer}
+.guide pre{background:#02040a;border:1px solid var(--line);border-radius:12px;padding:12px 60px 12px 12px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;color:#a5f3fc}
+.guide p{font-size:13.5px;margin:6px 0}.guide .src{color:var(--mute);font-size:12px;margin-top:12px}.guide a{color:var(--b)}.guide a.go{color:#05070d}
+.guides{margin:20px 0 4px;display:grid;gap:14px}.guides ol{padding-left:20px}.guides li{margin-bottom:10px}
+#all{display:table;margin:22px auto 0;padding:9px 18px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:700}
+#more{display:block;margin:28px auto 0;padding:13px 28px;border-radius:99px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}#more:hover{background:#ffffff1a}
+#none{text-align:center;color:var(--mute);padding:48px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:44px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 </style></head><body><main>
 <section class="hero"><div class="radar"></div><h1>TheRepoRadarAI</h1>
-<p>79 open-source repos from the videos. Newest first.</p>
+<p><b>79 open-source repos</b> from the videos, each with setup steps. Search, open a guide, copy, run.</p>
 <div class="follow"><a class="ig" href="https://www.instagram.com/thereporadarai/" target="_blank" rel="noopener">Instagram</a><a class="yt" href="https://www.youtube.com/@TheRepoRadarAI" target="_blank" rel="noopener">YouTube</a></div></section>
 <div class="tools"><input id="q" type="search" placeholder="Search a repo or a topic…" aria-label="Search"><div class="chips"><button class="on" data-cat="">All</button><button data-cat="Security">Security</button><button data-cat="Video &amp; Design">Video &amp; Design</button><button data-cat="Skills &amp; Plugins">Skills &amp; Plugins</button><button data-cat="AI Agents">AI Agents</button></div></div>
 <section class="guides" hidden></section>
@@ -509,16 +523,24 @@ codex plugin marketplace upgrade context-mode
 codex mcp list
 # remove
 codex plugin remove context-mode@context-mode</pre><p>Kiro</p><p class="src">Quoted from the official <a href="https://github.com/mksglu/context-mode#readme" target="_blank" rel="noopener">README</a>. Read a command before you run it.</p></details><a class="go" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">Open on GitHub →</a></article></div>
+<button id="more" type="button" hidden></button>
 <div id="none" hidden>Nothing matches. Try another word.</div>
 <footer>Updated automatically after each video. Check a project's README before running its install command.</footer>
 </main><script>
-const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],chips=[...document.querySelectorAll('.chips button')];let cat='';
-function filter(){const v=q.value.trim().toLowerCase();let n=0;for(const c of cards){c.hidden=!((!cat||c.dataset.cat===cat)&&c.dataset.q.includes(v));if(!c.hidden)n++}document.getElementById('none').hidden=n>0}
+const q=document.getElementById('q'),more=document.getElementById('more'),cards=[...document.querySelectorAll('.grid .card')],chips=[...document.querySelectorAll('.chips button')];let cat='';
+let limit=24;
+function filter(){const v=q.value.trim().toLowerCase();let n=0;for(const c of cards){const ok=(!cat||c.dataset.cat===cat)&&c.dataset.q.includes(v);if(ok)n++;c.hidden=!ok||n>limit}
+document.getElementById('none').hidden=n>0;more.hidden=n<=limit;more.textContent='Show more ('+(n-limit)+')'}
+more.onclick=()=>{limit+=24;filter()};
 q.addEventListener('input',filter);
 const want=(new URLSearchParams(location.search).get('r')||'').toLowerCase().split(',').filter(Boolean);
 const picked=want.map(n=>cards.find(c=>c.dataset.repo===n)).filter(Boolean);
-if(picked.length){for(const c of cards)c.style.display=picked.includes(c)?'':'none';for(const c of picked){c.parentNode.appendChild(c);c.querySelector('details').open=true}
+if(picked.length){more.remove();for(const c of cards){c.hidden=false;c.style.display=picked.includes(c)?'':'none'}for(const c of picked){c.parentNode.appendChild(c);c.querySelector('details').open=true}
 for(const s of ['.tools','.hero p','.guides'])document.querySelector(s).style.display='none';document.getElementById('all').hidden=false}
-for(const b of chips)b.onclick=()=>{cat=b.dataset.cat;chips.forEach(x=>x.classList.toggle('on',x===b));filter()};
+else filter();
+for(const p of document.querySelectorAll('.guide pre')){const w=document.createElement('div'),b=document.createElement('button');w.className='pre';b.type='button';b.textContent='Copy';p.before(w);w.append(p,b);
+b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied ✓'}catch(e){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1800)}}
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true})
+for(const b of chips)b.onclick=()=>{limit=24;cat=b.dataset.cat;chips.forEach(x=>x.classList.toggle('on',x===b));filter()};
 for(const b of document.querySelectorAll('.cp'))b.onclick=async()=>{const t=b.querySelector('em');try{await navigator.clipboard.writeText(b.dataset.cmd);t.textContent='Copied ✓'}catch(e){t.textContent='Select & copy';b.querySelector('code').style.whiteSpace='normal'}setTimeout(()=>t.textContent='Copy',1800)};
 </script></body></html>
